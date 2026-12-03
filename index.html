@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shortcuttrap: can a new road make every commute longer?</title>
+    <meta
+      name="description"
+      content="Braess's paradox on the classic four-node road network. Three copies of the same roads and the same selfish drivers: without a shortcut, with a free one and with a tolled one, settling day by day next to the analytical equilibrium and optimum."
+    />
+    <meta name="author" content="Mehmet Burak Taşkaya" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:title" content="Can a new road make every commute longer?" />
+    <meta
+      property="og:description"
+      content="The same drivers on three road networks. A free shortcut opens, everyone takes it, and every trip gets longer, although no driver can do better by going back. An interactive simulation of Braess's paradox."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://mehmetburaktaskaya.github.io/shortcuttrap/social-preview.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script>
+      // Set before first paint, so a dark-mode visitor never sees a light flash.
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = stored || (dark ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#stage">Skip to the simulation</a>
+
+    <header class="masthead">
+      <div class="masthead-text">
+        <h1>Can a new road make every commute longer?</h1>
+        <p class="deck">
+          The same drivers on three copies of the same roads: one without a shortcut, one with a
+          free shortcut, one with a toll on it. Each day every driver takes the route that looked
+          fastest yesterday.
+        </p>
+      </div>
+      <button class="quiet" id="theme-toggle" type="button" aria-label="Switch colour theme">
+        <span id="theme-label">Dark</span>
+      </button>
+    </header>
+
+    <main class="layout">
+      <section class="stage" id="stage" aria-label="Simulation">
+        <div class="transport">
+          <button class="primary" id="play" type="button" aria-keyshortcuts="Space">Pause</button>
+          <button id="restart" type="button" aria-keyshortcuts="R">Restart</button>
+          <div class="stepper" role="group" aria-label="Days per second">
+            <button id="slower" type="button" aria-label="Slower" aria-keyshortcuts="[">−</button>
+            <output id="rate" aria-live="off">8/s</output>
+            <button id="faster" type="button" aria-label="Faster" aria-keyshortcuts="]">+</button>
+          </div>
+          <button id="finish" type="button" aria-keyshortcuts="S">Skip to the end</button>
+
+          <div class="seed">
+            <label for="seed">Seed</label>
+            <input id="seed" type="number" min="0" max="999999" step="1" inputmode="numeric" />
+            <button id="reseed" type="button" aria-keyshortcuts="N">New seed</button>
+          </div>
+        </div>
+
+        <p class="clock" id="clock"></p>
+
+        <div id="lanes"></div>
+
+        <div class="verdict" id="verdict" aria-live="polite">
+          <p class="verdict-line" id="verdict-line"></p>
+          <p class="verdict-detail" id="verdict-detail"></p>
+        </div>
+
+        <div class="tries" aria-label="Setups to try">
+          <span class="tries-label">Try</span>
+          <button type="button" data-preset="textbook">The textbook 4,000</button>
+          <button type="button" data-preset="light">Light traffic: 2,000</button>
+          <button type="button" data-preset="worst">The worst case: 4,500</button>
+          <button type="button" data-preset="heavy">Heavy traffic: 10,000</button>
+          <button type="button" data-preset="herd">Everyone reacts at once</button>
+          <button type="button" data-preset="noisy">Noisy drivers</button>
+          <button type="button" data-preset="app">Half follow an app</button>
+          <button type="button" data-preset="narrow">A narrow shortcut</button>
+        </div>
+
+        <section class="probe" aria-labelledby="probe-title">
+          <h2 id="probe-title">What if one driver switches back?</h2>
+          <p class="probe-lead" id="probe-lead"></p>
+          <div class="probe-bars" id="probe-bars"></div>
+          <p class="probe-note" id="probe-note"></p>
+        </section>
+
+        <div class="legend" aria-label="Legend">
+          <ul>
+            <li>
+              <svg viewBox="0 0 34 16" aria-hidden="true">
+                <path d="M2 8h30" stroke="var(--delay-0)" stroke-width="3" stroke-linecap="round" />
+              </svg>
+              <svg viewBox="0 0 34 16" aria-hidden="true">
+                <path d="M3 8h28" stroke="var(--delay-2)" stroke-width="8" stroke-linecap="round" />
+              </svg>
+              <svg viewBox="0 0 34 16" aria-hidden="true">
+                <path
+                  d="M5 8h24"
+                  stroke="var(--delay-3)"
+                  stroke-width="12"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span>Road: wider with more drivers, redder with more delay</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 28 16" aria-hidden="true">
+                <path d="M2 8h24" stroke="currentColor" stroke-width="2.5" />
+              </svg>
+              Mean trip that day
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="1" y="5" width="14" height="6" rx="1" fill="var(--route-a)" />
+              </svg>
+              Start–A–End
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="1" y="5" width="14" height="6" rx="1" fill="var(--route-b)" />
+              </svg>
+              Start–B–End
+            </li>
+            <li>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="1" y="5" width="14" height="6" rx="1" fill="var(--route-s)" />
+              </svg>
+              Start–A–B–End, over the shortcut
+            </li>
+            <li>
+              <svg viewBox="0 0 28 16" aria-hidden="true">
+                <path d="M2 8h24" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3" />
+              </svg>
+              Equilibrium, from theory
+            </li>
+            <li>
+              <svg viewBox="0 0 28 16" aria-hidden="true">
+                <path
+                  d="M2 8h24"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-dasharray="1.5 3"
+                />
+              </svg>
+              Optimum, from theory
+            </li>
+          </ul>
+          <p>
+            Each lane is one road network. On the left, the roads as they are today: the number
+            beside a road is how many drivers used it and how long it took, and each small car
+            stands for about fifty drivers. On the right, the time a trip took on each day: thin
+            coloured lines for the three routes, the thick line for the average over all drivers.
+            The strip underneath shows how the drivers were split between the routes. The three
+            lanes share one clock, one set of drivers and one seed.
+          </p>
+        </div>
+      </section>
+
+      <aside class="settings" aria-label="Settings">
+        <details id="settings-details">
+          <summary>Settings</summary>
+          <form id="settings" onsubmit="return false;"></form>
+          <div class="settings-actions">
+            <button id="copy-link" type="button">Copy link to this setup</button>
+            <button id="reset" type="button">Reset settings</button>
+            <button id="shortcuts-open" type="button" aria-keyshortcuts="?">
+              Keyboard shortcuts
+            </button>
+          </div>
+        </details>
+      </aside>
+
+      <section class="panel sweep" id="sweep" aria-labelledby="sweep-title">
+        <div class="panel-head">
+          <h2 id="sweep-title">When does the shortcut hurt?</h2>
+          <p>
+            Not always. The left chart repeats the comparison for every traffic volume, keeping the
+            roads as set above: the lines are the equilibrium travel times from theory, and the dots
+            are where the day-to-day simulation stood after
+            <span id="sweep-days"></span> days. The shaded band is the range of volumes in which the
+            free shortcut leaves every driver worse off. The right chart keeps today’s volume and
+            varies the toll instead.
+          </p>
+        </div>
+        <div class="panel-controls">
+          <button class="primary" id="sweep-run" type="button" aria-keyshortcuts="M">
+            Run again
+          </button>
+          <p id="sweep-status" role="status"></p>
+        </div>
+        <div class="sweep-grid">
+          <figure>
+            <figcaption>Travel time against traffic volume</figcaption>
+            <canvas
+              id="sweep-demand"
+              role="img"
+              aria-label="Equilibrium travel time against the number of drivers, with and without the shortcut"
+            ></canvas>
+            <ul class="chart-key">
+              <li><i class="key-line" style="--c: var(--ink)"></i>no shortcut</li>
+              <li><i class="key-line" style="--c: var(--route-s)"></i>free shortcut</li>
+              <li><i class="key-line key-dashed" style="--c: var(--accent)"></i>tolled shortcut</li>
+              <li><i class="key-line key-dotted" style="--c: var(--muted)"></i>optimum</li>
+              <li><i class="key-dot" style="--c: var(--ink)"></i>simulated</li>
+            </ul>
+            <p class="sweep-readout" id="sweep-readout" aria-live="off"></p>
+          </figure>
+          <figure>
+            <figcaption>Travel time against the toll, at today’s volume</figcaption>
+            <canvas
+              id="sweep-toll"
+              role="img"
+              aria-label="Equilibrium travel time against the toll on the shortcut"
+            ></canvas>
+            <div class="toll-row">
+              <label for="toll-slider">Toll</label>
+              <input id="toll-slider" type="range" min="0" max="40" step="0.5" />
+              <output id="toll-output" for="toll-slider"></output>
+              <button id="toll-best" type="button" aria-keyshortcuts="O">Find the best toll</button>
+            </div>
+          </figure>
+        </div>
+        <p class="panel-summary" id="sweep-summary"></p>
+      </section>
+
+      <section class="panel how" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <div class="prose">
+          <div>
+            <h3>The roads</h3>
+            <p>
+              Four junctions: Start, A, B and End. Two narrow roads, Start–A and B–End, slow down as
+              they fill: with <var>f</var> drivers on one of them it takes <var>a</var
+              ><var>f</var> + <var>b</var> minutes. Two wide roads, A–End and Start–B, take a fixed
+              time however many drivers use them. That gives two routes, Start–A–End and
+              Start–B–End, each with one narrow and one wide road. The shortcut joins A to B and
+              creates a third route over both narrow roads. Every road can be given a slope and a
+              time when empty in the settings; the two narrow roads share theirs, and so do the two
+              wide ones.
+            </p>
+            <p>
+              The defaults are the numbers most often used to explain the paradox: 4,000 drivers,
+              <var>f</var>/100 minutes on a narrow road, 45 minutes on a wide one, and a shortcut
+              that takes no time at all.
+            </p>
+            <h3>The drivers</h3>
+            <p>
+              On day 0 every driver flips a coin between the two original routes. After that, each
+              day, a share of the drivers reconsider. A driver who reconsiders looks at what each
+              route took <em>yesterday</em>, adds the toll if there is one, and either takes the
+              fastest route or, in the default setting, chooses route <var>r</var> with probability
+            </p>
+            <p class="equation">
+              <var>P</var>(<var>r</var>) = e<sup>−c<sub>r</sub>/θ</sup> / Σ<sub>k</sub> e<sup
+                >−c<sub>k</sub>/θ</sup
+              >
+            </p>
+            <p>
+              where <var>c</var><sub>r</sub> is yesterday’s cost in minutes and θ is the noise.
+              Everyone else repeats yesterday’s route. All drivers decide at the same moment, so
+              nobody knows what the others are about to do. The same seed gives the same drivers,
+              the same coin flips and the same days of reconsidering in all three networks.
+            </p>
+            <p>
+              <em>Coordinated</em> drivers follow a different rule: to the time of each route they
+              add the delay that one more car on it causes to everybody else, <var>a</var
+              ><var>f</var> on each of its roads, and choose on that sum. If every driver did so,
+              the traffic would settle at the system optimum.
+            </p>
+            <h3>What theory says</h3>
+            <p>
+              At a <em>user equilibrium</em> (Wardrop’s first principle) all routes in use take the
+              same time and no unused route is faster, so no driver can gain by switching alone. The
+              <em>system optimum</em> is the split that minimises the total time of all drivers.
+              With linear delays both are small quadratic programs:
+            </p>
+            <p class="equation">
+              equilibrium: min Σ<sub>roads</sub> (½<var>a</var><var>f</var>² + <var>b</var
+              ><var>f</var>) &nbsp;&nbsp; optimum: min Σ<sub>roads</sub> (<var>a</var><var>f</var>²
+              + <var>b</var><var>f</var>)
+            </p>
+            <p>
+              The page solves both exactly for the current settings and prints them beside the
+              simulated values. Their ratio is the <em>price of anarchy</em>. With the default roads
+              and <var>K</var> = (45 − 0)/0.01 = 4,500:
+            </p>
+            <ul>
+              <li>without the shortcut, a trip takes <var>N</var>/200 + 45 minutes;</li>
+              <li>
+                with it, 2<var>N</var>/100 minutes while <var>N</var> ≤ <var>K</var> (everybody
+                takes the shortcut), 90 minutes from <var>K</var> to 2<var>K</var>, and above 2<var
+                  >K</var
+                >
+                the shortcut stands empty;
+              </li>
+              <li>
+                so the shortcut hurts exactly when 2<var>K</var>/3 &lt; <var>N</var> &lt;
+                2<var>K</var>: between 3,000 and 9,000 drivers.
+              </li>
+            </ul>
+            <p>
+              At 4,000 drivers that is 65 minutes without and 80 with. A driver who goes back to
+              Start–A–End alone still meets all 4,000 on the first narrow road and then has 45
+              minutes to go: 85. Nobody moves.
+            </p>
+          </div>
+          <div>
+            <h3>What the page shows that the slogan leaves out</h3>
+            <p>
+              The shortcut is not a bad road. At 4,000 drivers the least total time is reached when
+              500 of them use it: 64.7 minutes on average, slightly better than the 65 of the
+              network without it. The trouble is that using it is free for the driver and costly for
+              everyone behind them. A toll worth 22.5 minutes, which is exactly the delay a shortcut
+              driver causes on the second narrow road, makes selfish drivers settle at that optimum.
+              Below 3,000 drivers the free shortcut helps; above 9,000 it is ignored.
+            </p>
+            <p>
+              Roughgarden and Tardos proved that with linear delays the price of anarchy is never
+              more than 4/3, on any network. On the default roads it is 1.24 at 4,000 drivers and
+              reaches 4/3 exactly at 4,500.
+            </p>
+            <h3>Do real cities behave like this?</h3>
+            <p>
+              Three cases are commonly cited. In Stuttgart, traffic is said to have improved in 1969
+              only after a newly built stretch of road was closed again. In New York, the closing of
+              42nd Street for Earth Day in 1990 was reported not to have caused the jams that were
+              expected. In Seoul, traffic is reported to have flowed no worse, or better, after the
+              Cheonggye expressway was taken down in the 2000s. These are anecdotes, not controlled
+              experiments: demand, public transport and much else changed at the same time, and none
+              of them proves that the mechanism on this page was the cause.
+            </p>
+            <h3>What this leaves out</h3>
+            <ul>
+              <li>
+                One origin and one destination, a fixed number of drivers every day. Nobody stays
+                home, leaves earlier or takes the train, so there is no induced demand.
+              </li>
+              <li>
+                Delays are linear in the number of drivers and have no memory: no queues, no
+                spillback, no rush hour within the day. Real roads are closer to flat and then
+                steep.
+              </li>
+              <li>
+                Every driver knows yesterday’s time on every route, including routes they did not
+                take, and values a minute the same as everyone else. The toll is paid in those
+                minutes.
+              </li>
+              <li>
+                The two narrow roads are identical, and so are the two wide ones. The solver handles
+                unequal roads, and the tests use them, but the page does not expose them.
+              </li>
+              <li>
+                Drivers are whole people, so the simulated network can sit a car or two away from
+                the continuous equilibrium, and with noise it settles at a logit equilibrium that is
+                close to Wardrop’s without being the same point.
+              </li>
+              <li>
+                Coordinated drivers react to yesterday like everyone else. A real navigation service
+                recommends the selfishly fastest route, which is the opposite rule.
+              </li>
+            </ul>
+            <h3>Where this comes from</h3>
+            <p>
+              D. Braess, “Über ein Paradoxon aus der Verkehrsplanung”,
+              <cite>Unternehmensforschung</cite> 12 (1968), 258–268; in English as D. Braess, A.
+              Nagurney and T. Wakolbinger, “On a paradox of traffic planning”,
+              <cite>Transportation Science</cite> 39 (2005), 446–450. J. G. Wardrop, “Some
+              theoretical aspects of road traffic research”,
+              <cite>Proceedings of the Institution of Civil Engineers</cite> 1 (1952), 325–362. E.
+              I. Pas and S. L. Principio, “Braess’ paradox: some new insights”,
+              <cite>Transportation Research Part B</cite> 31 (1997), 265–276, for the range of
+              demand. T. Roughgarden and É. Tardos, “How bad is selfish routing?”,
+              <cite>Journal of the ACM</cite> 49 (2002), 236–259, for the 4/3 bound. J. L. Horowitz,
+              “The stability of stochastic equilibrium in a two-link transportation network”,
+              <cite>Transportation Research Part B</cite> 18 (1984), 13–28, for why day-to-day
+              adjustment need not converge. G. Kolata, “What if they closed 42d Street and nobody
+              noticed?”, <cite>The New York Times</cite>, 25 December 1990.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <p>
+        Shortcuttrap, by Mehmet Burak Taşkaya.
+        <a href="https://github.com/MehmetBurakTaskaya/shortcuttrap">Source on GitHub</a>.
+      </p>
+    </footer>
+
+    <dialog id="shortcuts" aria-labelledby="shortcuts-title">
+      <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+      <dl>
+        <div>
+          <dt><kbd>Space</kbd></dt>
+          <dd>Play or pause</dd>
+        </div>
+        <div>
+          <dt><kbd>.</kbd></dt>
+          <dd>Pause and advance one day</dd>
+        </div>
+        <div>
+          <dt><kbd>[</kbd> <kbd>]</kbd></dt>
+          <dd>Fewer or more days per second</dd>
+        </div>
+        <div>
+          <dt><kbd>R</kbd></dt>
+          <dd>Restart from day 0</dd>
+        </div>
+        <div>
+          <dt><kbd>S</kbd></dt>
+          <dd>Skip to the last day</dd>
+        </div>
+        <div>
+          <dt><kbd>N</kbd></dt>
+          <dd>New seed</dd>
+        </div>
+        <div>
+          <dt><kbd>O</kbd></dt>
+          <dd>Set the toll that gives the lowest travel time</dd>
+        </div>
+        <div>
+          <dt><kbd>M</kbd></dt>
+          <dd>Run the volume sweep again</dd>
+        </div>
+        <div>
+          <dt><kbd>T</kbd></dt>
+          <dd>Light or dark theme</dd>
+        </div>
+        <div>
+          <dt><kbd>?</kbd></dt>
+          <dd>This list</dd>
+        </div>
+      </dl>
+      <form method="dialog">
+        <button class="primary" type="submit">Close</button>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
