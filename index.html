@@ -42,8 +42,10 @@
         <h1>Can a new road make every commute longer?</h1>
         <p class="deck">
           The same drivers on three copies of the same roads: one without a shortcut, one with a
-          free shortcut, one with a toll on it. Each day every driver takes the route that looked
-          fastest yesterday.
+          free shortcut, one where the shortcut is tolled. Each day every driver takes the route
+          that looked fastest yesterday. The toll is a price written in minutes — a driver avoids it
+          the way they would avoid that much extra driving — and it is never part of the travel
+          times on show.
         </p>
       </div>
       <button class="quiet" id="theme-toggle" type="button" aria-label="Switch colour theme">
@@ -226,6 +228,10 @@
               role="img"
               aria-label="Equilibrium travel time against the toll on the shortcut"
             ></canvas>
+            <p class="toll-hint">
+              The toll is set in minutes: how much driving time a driver would rather spend than pay
+              it. It changes which route they choose, never how long a road takes.
+            </p>
             <div class="toll-row">
               <label for="toll-slider">Toll</label>
               <input id="toll-slider" type="range" min="0" max="40" step="0.5" />

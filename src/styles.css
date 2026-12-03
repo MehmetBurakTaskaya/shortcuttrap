@@ -385,6 +385,15 @@ h1 {
   color: var(--muted);
 }
 
+.lane-aside {
+  margin: 0 0 0.6rem;
+  padding-left: 0.6rem;
+  border-left: 2px solid var(--accent);
+  font-size: var(--step--1);
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
 .lane-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -777,6 +786,13 @@ h1 {
   margin-top: 0.5rem;
   font-size: var(--step--1);
   color: var(--muted);
+}
+
+.toll-hint {
+  margin: 0.625rem 0 0;
+  font-size: var(--step--1);
+  color: var(--muted);
+  text-wrap: pretty;
 }
 
 .toll-row {

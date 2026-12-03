@@ -17,12 +17,13 @@ Bir de şunu merak ettim: hikâyenin ne kadarı yolun kendisi, ne kadarı 4.000 
 ## Ekranda ne var
 
 - **Üç şerit, tek saat.** Her şerit, aynı sürücüler ve aynı tohumla bir ağ: kestirmesiz, ücretsiz kestirmeli, ücretli kestirmeli. Kestirme açılana kadar (varsayılan: 15. gün) üçü birbirinin aynısı.
+- **Geçiş ücreti nedir.** Kestirmeyi kullanmanın bedeli, parayla değil dakikayla yazılmış hali: 22,5 dakikalık bir ücret, sürücünün kestirmeden, 22,5 dakikalık fazladan yoldan kaçınır gibi kaçındığı anlamına gelir. Birim olarak dakika seçildi çünkü modeldeki her sürücü bir dakikaya aynı değeri biçiyor; dakikayla yazılan bir fiyat ne kur ne de "bir saat kaç lira eder" varsayımı gerektiriyor. Ücret ekrandaki yolculuk sürelerine **eklenmez** — sürücünün hangi güzergâhı seçtiğini değiştirir, yolun ne kadar sürdüğünü değil. Varsayılan ayarlarda sürücülerin yalnızca %12,5'i bu ücreti ödüyor.
 - **Yollar.** Bir yol, üzerindeki sürücü arttıkça kalınlaşır, gecikme arttıkça kızarır. Her yolun yanında o günkü sürücü sayısı ve süre yazar. Her küçük araba yaklaşık elli sürücüyü temsil eder.
 - **Gün gün yolculuk süresi.** Kalın çizgi o günün ortalama yolculuğu, ince renkli çizgiler üç güzergâh. Kesikli çizgi kuramdan gelen kullanıcı dengesi, noktalı çizgi sistem optimumu. Alttaki şerit sürücülerin güzergâhlara nasıl dağıldığını gösterir.
 - **Hüküm.** Kestirmenin bugün neye mal olduğu ya da ne kazandırdığı, koşunun kendi sayılarıyla ve kuramın söylediğiyle birlikte.
 - **Bir sürücü geri dönerse ne olur?** Ücretsiz kestirmeli ağın en kalabalık güzergâhından tek bir sürücüyü alır, yalnızca onu taşır ve yolculuğunun ne kadar süreceğini gösterir: kimsenin neden ayrılmadığını ya da trafik hâlâ otururken yarın bazılarının neden ayrılacağını.
 - **Kestirme ne zaman zarar verir?** Bir Web Worker karşılaştırmayı her trafik hacmi için yineler: kuramdaki denge süreleri çizgi, 300 gün sonraki benzetim sonucu nokta, kestirmenin zarar verdiği aralık gölgeli bant; o anki hacim işaretlidir.
-- **Geçiş ücreti.** Kestirmedeki ücrete karşı denge süresi; bir sürgü ve en düşük süreyi veren ücreti ayarlayan bir düğmeyle.
+- **Ücret eğrisi.** Ücretin büyüklüğüne karşı denge süresi; bir sürgü ve en düşük süreyi veren ücrete atlayan bir düğmeyle. Ücreti yükselttikçe eğri, kestirme doğru sayıda sürücü taşıyana kadar düşer; ücret orada olması gereken sürücüleri de kaçırmaya başlayınca yeniden yükselir.
 
 ![Hacim taraması ve ücret eğrisi](docs/media/sweep.gif)
 
@@ -48,7 +49,7 @@ sürer. İki **dar** yolda, Start–A ve B–End, $a > 0$. İki **geniş** yolun
 
 $$\text{denge:}\ \min \sum_{\text{yollar}} \left(\tfrac12 a f^2 + b f\right) + \tau x_3 \qquad\qquad \text{optimum:}\ \min \sum_{\text{yollar}} \left(a f^2 + b f\right)$$
 
-Burada $\tau$ dakika cinsinden geçiş ücretidir; sürücünün tarttığı şeye dahildir, yolculuk süresine dahil değildir. Üç güzergâhla kullanılan güzergâh kümesi en çok yedi farklı biçimde seçilebilir; çözücü her birini dener, küçük bir doğrusal sistem çözer ve Kuhn–Tucker koşullarını sağlayanı tutar. **Anarşinin bedeli**, dengedeki toplam sürenin optimumdaki toplam süreye oranıdır.
+Burada $\tau$ dakika cinsinden geçiş ücretidir: sürücü güzergâh seçerken bunu hesaba katar, ama ücret ölçülen ve çizilen yolculuk süresine dahil değildir. Üç güzergâhla kullanılan güzergâh kümesi en çok yedi farklı biçimde seçilebilir; çözücü her birini dener, küçük bir doğrusal sistem çözer ve Kuhn–Tucker koşullarını sağlayanı tutar. **Anarşinin bedeli**, dengedeki toplam sürenin optimumdaki toplam süreye oranıdır.
 
 Varsayılan yollarda, dar yol eğimi $a$, geniş yol süresi $B$, kestirme süresi $c$ ve $K = (B - c)/a = 4.500$ ile:
 
@@ -58,7 +59,7 @@ Dolayısıyla kestirme dengeyi tam olarak şu aralıkta kötüleştirir:
 
 $$\frac{2K}{3} < N < 2K, \qquad \text{burada } 3.000 < N < 9.000.$$
 
-Optimum, kestirmeye $\min(N, \max(0, K - N))$ sürücü koyar; bu sayı dengedekinden az olduğunda $(B - c)/2$ değerinde bir ücret bencil sürücülere tam olarak bu dağılımı seçtirir ($K$'nin üstünde, kestirmeyi boşaltan herhangi bir ücret yeterlidir).
+Optimum, kestirmeye $\min(N, \max(0, K - N))$ sürücü koyar; bu sayı dengedekinden az olduğunda $(B - c)/2$ değerinde bir ücret bencil sürücülere tam olarak bu dağılımı seçtirir ($K$'nin üstünde, kestirmeyi boşaltan herhangi bir ücret yeterlidir). Varsayılan yollarda bu $(45 - 0)/2 = 22{,}5$ dakikadır ve rastlantı değildir: kestirmeyi kullanan fazladan bir sürücünün, ikinci dar yolda arkasındaki sürücülere yüklediği gecikmenin tam olarak kendisidir. Sürücüden başkalarına mal ettiği süreyi tahsil edin, bencil seçimle mümkün olan en iyi dağılım aynı yere düşsün.
 
 ### Günden güne
 

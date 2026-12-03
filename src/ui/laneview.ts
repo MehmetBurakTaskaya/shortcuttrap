@@ -85,6 +85,7 @@ export class LaneView {
   private readonly result: HTMLElement;
   private readonly theory: HTMLElement;
   private readonly note: HTMLElement;
+  private readonly aside: HTMLElement;
   private readonly netCanvas: HTMLCanvasElement;
   private readonly chartCanvas: HTMLCanvasElement;
   private data: LaneData | null = null;
@@ -99,6 +100,7 @@ export class LaneView {
         <p class="lane-result"></p>
         <p class="lane-theory"></p>
       </header>
+      <p class="lane-aside" hidden></p>
       <div class="lane-body">
         <canvas class="lane-net" role="img"></canvas>
         <canvas class="lane-chart" role="img"></canvas>
@@ -108,6 +110,7 @@ export class LaneView {
     this.result = this.root.querySelector('.lane-result')!;
     this.theory = this.root.querySelector('.lane-theory')!;
     this.note = this.root.querySelector('.lane-note')!;
+    this.aside = this.root.querySelector('.lane-aside')!;
     this.netCanvas = this.root.querySelector('.lane-net')!;
     this.chartCanvas = this.root.querySelector('.lane-chart')!;
   }
@@ -117,8 +120,15 @@ export class LaneView {
     const { equilibrium, optimum } = data;
     this.title.textContent =
       data.kind === 'tolled'
-        ? `Shortcut with a toll worth ${mins(data.net.toll)} min`
+        ? `Shortcut with a ${mins(data.net.toll)} min toll`
         : TITLES[data.kind];
+    const tolled = data.kind === 'tolled' && data.net.toll > 0;
+    this.aside.hidden = !tolled;
+    this.aside.textContent = tolled
+      ? `The toll is a price written in minutes, not extra driving. A driver picks their route as ` +
+        `if the shortcut took ${mins(data.net.toll)} minutes longer than it does, so most of them ` +
+        `stay off it. The times below are minutes actually spent on the road; the toll is not added to them.`
+      : '';
     const same = Math.abs(equilibrium.mean - optimum.mean) < 0.05;
     this.theory.textContent =
       `Theory: equilibrium ${mins(equilibrium.mean)} min ∙ ` +

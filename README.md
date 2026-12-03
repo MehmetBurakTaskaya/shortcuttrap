@@ -17,12 +17,13 @@ I also wanted to know how much of the story is the road and how much is the numb
 ## What you are looking at
 
 - **Three lanes, one clock.** Each lane is one network with the same drivers and the same seed: no shortcut, a free shortcut, a tolled shortcut. Until the shortcut opens (day 15 by default) the three are identical.
+- **What the toll is.** A price for using the shortcut, written in minutes rather than money: a toll of 22.5 means a driver avoids the shortcut the way they would avoid 22.5 minutes of extra driving. Minutes are the unit because every driver in the model values a minute the same, so a price in minutes needs no exchange rate and no assumption about what an hour is worth. The toll is **not** added to any travel time on screen — it changes which route a driver picks, never how long a road takes. At the default settings only 12.5% of drivers end up paying it.
 - **The roads.** A road is drawn wider the more drivers use it and redder the more they are delayed. Beside each road: drivers today, minutes today. Each small car stands for about fifty drivers.
 - **Travel time per day.** The thick line is the average trip that day; the thin coloured lines are the three routes. The dashed line is the user equilibrium from theory and the dotted one the system optimum. The strip underneath shows how the drivers were split between the routes.
 - **The verdict.** What the shortcut is costing or saving today, from the run's own numbers, next to what theory says.
 - **What if one driver switches back?** Takes one driver off the busiest route of the free-shortcut network, moves only that driver, and shows what the trip would take: the reason nobody leaves, or, while the traffic is still settling, the reason some will tomorrow.
 - **When does the shortcut hurt?** A Web Worker repeats the comparison for every traffic volume: equilibrium times from theory as lines, the simulated outcome after 300 days as dots, the range in which the shortcut hurts as a shaded band, and the current volume marked.
-- **The toll.** Equilibrium travel time against the toll on the shortcut, with a slider and a button that sets the toll with the lowest travel time.
+- **The toll curve.** Equilibrium travel time against the size of the toll, with a slider and a button that jumps to the toll with the lowest travel time. Raise the toll and the curve falls until the shortcut carries the right number of drivers, then rises again once the toll is pushing off drivers who should be on it.
 
 ![The volume sweep and the toll curve](docs/media/sweep.gif)
 
@@ -48,7 +49,7 @@ At a **user equilibrium** (Wardrop's first principle) every route in use takes t
 
 $$\text{equilibrium:}\ \min \sum_{\text{roads}} \left(\tfrac12 a f^2 + b f\right) + \tau x_3 \qquad\qquad \text{optimum:}\ \min \sum_{\text{roads}} \left(a f^2 + b f\right)$$
 
-where $\tau$ is the toll in minutes; it is part of what a driver weighs and not part of travel time. With three routes there are at most seven possible sets of used routes, so the solver tries each, solves a small linear system and keeps the one that satisfies the Kuhn–Tucker conditions. The **price of anarchy** is total time at equilibrium over total time at the optimum.
+where $\tau$ is the toll in minutes: it is part of what a driver weighs when choosing a route, and not part of the travel time that is measured and plotted. With three routes there are at most seven possible sets of used routes, so the solver tries each, solves a small linear system and keeps the one that satisfies the Kuhn–Tucker conditions. The **price of anarchy** is total time at equilibrium over total time at the optimum.
 
 For the default roads, with narrow slope $a$, wide time $B$, shortcut time $c$ and $K = (B - c)/a = 4{,}500$:
 
@@ -58,7 +59,7 @@ so the shortcut makes the equilibrium worse exactly when
 
 $$\frac{2K}{3} < N < 2K, \qquad \text{here } 3{,}000 < N < 9{,}000.$$
 
-The optimum puts $\min(N, \max(0, K - N))$ drivers on the shortcut, and where that is fewer than the equilibrium does, a toll of $(B - c)/2$ makes selfish drivers choose exactly that split (above $K$, any toll that empties the shortcut).
+The optimum puts $\min(N, \max(0, K - N))$ drivers on the shortcut, and where that is fewer than the equilibrium does, a toll of $(B - c)/2$ makes selfish drivers choose exactly that split (above $K$, any toll that empties the shortcut). With the default roads that is $(45 - 0)/2 = 22.5$ minutes, and it is no coincidence: it is exactly the delay one extra shortcut driver imposes on the drivers behind them on the second narrow road. Charge a driver for the time they cost everyone else and selfish choices and the best possible split come out the same.
 
 ### Day to day
 

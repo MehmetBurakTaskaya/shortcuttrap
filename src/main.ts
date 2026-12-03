@@ -218,7 +218,8 @@ function updateVerdict(d: number): void {
     if (state.toll > 0) {
       const against = tolled - Math.min(free, without);
       sentences.push(
-        `With a toll worth ${plain(state.toll)} minutes the trip takes ${mins(tolled)}` +
+        `With a toll that a driver weighs as ${plain(state.toll)} minutes of driving — a price, not ` +
+          `time spent on the road — the trip takes ${mins(tolled)}` +
           (against < -0.25
             ? ', better than either.'
             : against > 0.25
