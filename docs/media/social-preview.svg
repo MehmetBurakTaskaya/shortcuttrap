@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <rect width="1280" height="640" fill="#11151a" />
+  <g font-family="'Overpass Variable', 'Helvetica Neue', Arial, sans-serif" fill="#e8ecef">
+    <text x="72" y="150" font-size="68" font-weight="800" letter-spacing="-1.4">Can a new road make</text>
+    <text x="72" y="226" font-size="68" font-weight="800" letter-spacing="-1.4">every commute longer?</text>
+    <text x="72" y="590" font-size="26" font-weight="600" fill="#98a4ae">Shortcuttrap ∙ Braess’s paradox, day by day</text>
+  </g>
+  <g font-family="'Newsreader Variable', Georgia, serif" font-size="30" fill="#98a4ae">
+    <text x="72" y="290">The same 4,000 drivers, the same roads.</text>
+    <text x="72" y="330">Without the shortcut: 65 minutes. With it: 80.</text>
+  </g>
+
+  <g transform="translate(72 372)" stroke-linecap="round" fill="none">
+    <path d="M30 90 L210 20" stroke="#f2c14e" stroke-width="13" />
+    <path d="M210 20 L390 90" stroke="#56626e" stroke-width="13" />
+    <path d="M30 90 L210 160" stroke="#56626e" stroke-width="13" />
+    <path d="M210 160 L390 90" stroke="#f2c14e" stroke-width="13" />
+    <path d="M210 20 V160" stroke="#2e3842" stroke-width="3" stroke-dasharray="3 9" />
+    <g fill="#192027" stroke="#e8ecef" stroke-width="3">
+      <circle cx="30" cy="90" r="10" />
+      <circle cx="210" cy="20" r="10" />
+      <circle cx="210" cy="160" r="10" />
+      <circle cx="390" cy="90" r="10" />
+    </g>
+  </g>
+  <g transform="translate(560 372)" stroke-linecap="round" fill="none">
+    <path d="M30 90 L210 20" stroke="#ff4f6d" stroke-width="26" />
+    <path d="M210 20 L390 90" stroke="#2e3842" stroke-width="3" />
+    <path d="M30 90 L210 160" stroke="#2e3842" stroke-width="3" />
+    <path d="M210 160 L390 90" stroke="#ff4f6d" stroke-width="26" />
+    <path d="M210 20 V160" stroke="#56626e" stroke-width="26" />
+    <g fill="#192027" stroke="#e8ecef" stroke-width="3">
+      <circle cx="30" cy="90" r="10" />
+      <circle cx="210" cy="20" r="10" />
+      <circle cx="210" cy="160" r="10" />
+      <circle cx="390" cy="90" r="10" />
+    </g>
+  </g>
+  <g font-family="'Overpass Variable', 'Helvetica Neue', Arial, sans-serif" font-weight="800" fill="#e8ecef">
+    <text x="1010" y="455" font-size="34" fill="#98a4ae">65 min</text>
+    <text x="1010" y="505" font-size="30" fill="#98a4ae">→</text>
+    <text x="1046" y="508" font-size="56" fill="#f27ab6">80 min</text>
+  </g>
+</svg>
