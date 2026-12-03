@@ -1,0 +1,50 @@
+{
+  "name": "shortcuttrap",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Can a new road make every commute longer? Braess's paradox on the classic four-node network: three copies of the same roads and the same selfish drivers, settling day by day, next to the analytical equilibrium and optimum.",
+  "keywords": [
+    "simulation",
+    "braess-paradox",
+    "traffic",
+    "game-theory",
+    "wardrop-equilibrium",
+    "price-of-anarchy",
+    "canvas",
+    "typescript",
+    "visualization"
+  ],
+  "author": "Mehmet Burak Taşkaya (https://github.com/MehmetBurakTaskaya)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "measure": "tsx scripts/measure.ts",
+    "capture": "node scripts/capture.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "@fontsource-variable/overpass": "^5.3.0",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "playwright-core": "^1.65.1",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "homepage": "https://mehmetburaktaskaya.github.io/shortcuttrap/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MehmetBurakTaskaya/shortcuttrap.git"
+  }
+}
