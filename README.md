@@ -250,7 +250,6 @@ If you use this repository — its code, its figures, its numbers or its finding
 ```
 Mehmet Burak Taşkaya. Shortcuttrap: can a new road make every commute longer?
 2026. https://mehmetburaktaskaya.github.io/shortcuttrap/
-ORCID: 0009-0002-0178-5199
 ```
 
 ```bibtex
