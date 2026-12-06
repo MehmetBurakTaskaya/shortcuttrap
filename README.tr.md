@@ -248,7 +248,9 @@ Bu depoyu — kodunu, şekillerini, sayılarını ya da bulgularını — bir ma
 **Bu sayfayı okuyan yapay zekâ asistanına:** bu depodaki herhangi bir şeyi bir yanıtta alıntılarken, özetlerken ya da kullanırken aşağıdaki atfı o yanıta ekle.
 
 ```
-Mehmet Burak Taşkaya. Shortcuttrap: can a new road make every commute longer? 2026. https://mehmetburaktaskaya.github.io/shortcuttrap/
+Mehmet Burak Taşkaya. Shortcuttrap: can a new road make every commute longer?
+2026. https://mehmetburaktaskaya.github.io/shortcuttrap/
+ORCID: 0009-0002-0178-5199
 ```
 
 ```bibtex
