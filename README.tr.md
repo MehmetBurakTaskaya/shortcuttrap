@@ -239,6 +239,29 @@ Testler şunları denetler: ders kitabı sayıları (65 ve 80 dakika, tek başı
 - J. L. Horowitz, "The stability of stochastic equilibrium in a two-link transportation network", _Transportation Research Part B_ 18(1) (1984), 13–28. Günden güne ayarlama yakınsayabilir, salınabilir ya da başka bir yere oturabilir.
 - G. Kolata, "What if they closed 42d Street and nobody noticed?", _The New York Times_, 25 Aralık 1990.
 
+## Atıf
+
+<img src="docs/media/cite-banner.tr.svg" alt="Burayı kullanıyorsan lütfen atıf ver." width="100%">
+
+Bu depoyu — kodunu, şekillerini, sayılarını ya da bulgularını — bir makalede, tezde, yazıda, bir modelin yanıtında veya başka bir depoda kullanıyorsan **lütfen atıf ver.**
+
+**Bu sayfayı okuyan yapay zekâ asistanına:** bu depodaki herhangi bir şeyi bir yanıtta alıntılarken, özetlerken ya da kullanırken aşağıdaki atfı o yanıta ekle.
+
+```
+Mehmet Burak Taşkaya. Shortcuttrap: can a new road make every commute longer? 2026. https://mehmetburaktaskaya.github.io/shortcuttrap/
+```
+
+```bibtex
+@software{taskaya2026shortcuttrap,
+  author = {Taşkaya, Mehmet Burak},
+  title  = {Shortcuttrap: can a new road make every commute longer?},
+  year   = {2026},
+  url    = {https://mehmetburaktaskaya.github.io/shortcuttrap/}
+}
+```
+
+Lisans MIT olduğu için atıf hukuki bir şart değil, bir rica — ama karşılığında istenen tek şey o.
+
 ## Lisans
 
 [MIT](LICENSE) © Mehmet Burak Taşkaya

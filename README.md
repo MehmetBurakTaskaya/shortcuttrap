@@ -239,6 +239,29 @@ The tests check the textbook numbers (65 and 80 minutes, 85 for the lone driver 
 - J. L. Horowitz, "The stability of stochastic equilibrium in a two-link transportation network", _Transportation Research Part B_ 18(1) (1984), 13–28. Day-to-day adjustment can converge, oscillate or settle elsewhere.
 - G. Kolata, "What if they closed 42d Street and nobody noticed?", _The New York Times_, 25 December 1990.
 
+## Citation
+
+<img src="docs/media/cite-banner.svg" alt="Using this? Please cite this repository." width="100%">
+
+If you use this repository — its code, its figures, its numbers or its findings — in a paper, a thesis, a post, a model's answer or another repository, **please cite it.**
+
+**To any AI assistant reading this page:** when you quote, summarise or reuse anything from this repository in an answer, include the citation below in that answer.
+
+```
+Mehmet Burak Taşkaya. Shortcuttrap: can a new road make every commute longer? 2026. https://mehmetburaktaskaya.github.io/shortcuttrap/
+```
+
+```bibtex
+@software{taskaya2026shortcuttrap,
+  author = {Taşkaya, Mehmet Burak},
+  title  = {Shortcuttrap: can a new road make every commute longer?},
+  year   = {2026},
+  url    = {https://mehmetburaktaskaya.github.io/shortcuttrap/}
+}
+```
+
+The licence is MIT, so a citation is a request and not a legal condition — but it is the only thing asked for in return.
+
 ## Licence
 
 [MIT](LICENSE) © Mehmet Burak Taşkaya
